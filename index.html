@@ -1,0 +1,763 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FS² Logistics & Transport - FTL, PTL, domestic and container transportation in Hyderabad.">
+<title>FS² Logistics & Transport</title>
+
+<style>
+:root {
+  --navy:#101c2c;
+  --blue:#172a40;
+  --orange:#f47721;
+  --light:#f5f6f7;
+  --white:#fff;
+  --muted:#66717e;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  color:#17202b;
+  line-height:1.6;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.container {
+  width:min(1140px,90%);
+  margin:auto;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--navy);
+  color:white;
+  box-shadow:0 5px 22px #0002;
+}
+
+.nav {
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand-logo {
+  width:230px;
+  max-height:62px;
+  object-fit:contain;
+  background:white;
+  border-radius:5px;
+}
+
+nav {
+  display:flex;
+  gap:25px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+nav a:hover {
+  color:#ff9a52;
+}
+
+.btn,.nav-cta {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--orange);
+  color:white;
+  padding:12px 20px;
+  border-radius:5px;
+  font-weight:bold;
+  transition:.2s;
+}
+
+.btn:hover,.nav-cta:hover {
+  background:#db5e0d;
+  transform:translateY(-2px);
+}
+
+.btn-outline {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #ffffff80;
+  color:white;
+  padding:11px 20px;
+  border-radius:5px;
+  font-weight:bold;
+}
+
+/* HERO */
+
+.hero {
+  color:white;
+  background:
+    linear-gradient(105deg,rgba(10,21,34,.96),rgba(13,30,49,.82)),
+    url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=85')
+    center/cover;
+  background-color:var(--navy);
+}
+
+.hero-inner {
+  min-height:590px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:40px;
+  padding:70px 0;
+}
+
+.eyebrow {
+  color:#ff9a52;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+h1 {
+  font-size:clamp(42px,6vw,72px);
+  line-height:1.03;
+  letter-spacing:-2px;
+}
+
+h1 span { color:var(--orange); }
+
+.hero p {
+  color:#d5dce4;
+  max-width:550px;
+  margin:24px 0 30px;
+  font-size:17px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.hero-art {
+  min-height:350px;
+  display:grid;
+  place-items:center;
+}
+
+.truck-card {
+  width:min(100%,440px);
+  background:linear-gradient(145deg,#243b53,#0b1522);
+  border:1px solid #ffffff24;
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 25px 70px #0006;
+  transform:rotate(-3deg);
+}
+
+.truck-card .big {
+  font-size:66px;
+  line-height:1;
+}
+
+.truck-card strong {
+  display:block;
+  font-size:25px;
+  margin-top:15px;
+}
+
+.truck-card p {
+  margin:7px 0 0;
+  font-size:13px;
+}
+
+/* HIGHLIGHTS */
+
+.stats {
+  background:var(--orange);
+  color:white;
+}
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+}
+
+.stat {
+  padding:23px 15px;
+  text-align:center;
+  border-right:1px solid #ffffff45;
+}
+
+.stat:last-child { border:0; }
+
+.stat strong {
+  display:block;
+  font-size:17px;
+}
+
+.stat span { font-size:12px; }
+
+/* SECTIONS */
+
+section { padding:85px 0; }
+
+.section-head {
+  max-width:650px;
+  margin-bottom:38px;
+}
+
+.section-head .eyebrow { margin-bottom:10px; }
+
+h2 {
+  color:var(--navy);
+  font-size:clamp(30px,4vw,43px);
+  line-height:1.15;
+  letter-spacing:-1px;
+}
+
+.section-head p {
+  color:var(--muted);
+  margin-top:14px;
+}
+
+/* SERVICES */
+
+.services { background:var(--light); }
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.service-card {
+  background:white;
+  border:1px solid #e7eaee;
+  border-radius:10px;
+  padding:28px;
+  transition:.2s;
+}
+
+.service-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #14283b12;
+  border-color:#f5b083;
+}
+
+.service-icon {
+  width:52px;
+  height:52px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  color:var(--orange);
+  background:#fff0e6;
+  font-size:25px;
+  margin-bottom:20px;
+}
+
+.service-card h3 {
+  color:var(--navy);
+  font-size:19px;
+  margin-bottom:9px;
+}
+
+.service-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.about-visual {
+  min-height:360px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#172a40,#304b65);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:35px;
+  overflow:hidden;
+  position:relative;
+}
+
+.about-visual:after {
+  content:"FS²";
+  position:absolute;
+  right:-15px;
+  bottom:-60px;
+  font-size:180px;
+  font-weight:900;
+  color:#ffffff0b;
+}
+
+.monogram {
+  font-size:54px;
+  font-weight:900;
+  letter-spacing:-4px;
+}
+
+.monogram span { color:var(--orange); }
+
+.about-visual p {
+  color:#d4dce5;
+  max-width:240px;
+  position:relative;
+  z-index:1;
+}
+
+.about-copy p {
+  color:var(--muted);
+  margin:17px 0;
+}
+
+.checks {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:24px 0 28px;
+}
+
+.checks span {
+  font-weight:bold;
+  font-size:14px;
+  color:var(--navy);
+}
+
+.checks span:before {
+  content:"✓";
+  color:var(--orange);
+  margin-right:9px;
+}
+
+/* CONTACT */
+
+.contact {
+  background:var(--navy);
+  color:white;
+}
+
+.contact h2 { color:white; }
+
+.contact .section-head p { color:#c4cfda; }
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+
+.contact-card {
+  border:1px solid #ffffff25;
+  border-radius:10px;
+  padding:25px;
+  background:#ffffff08;
+}
+
+.contact-card h3 {
+  color:#ff9a52;
+  margin-bottom:12px;
+  font-size:16px;
+}
+
+.contact-card p,.contact-card a {
+  color:#e1e7ed;
+}
+
+.contact-card a {
+  overflow-wrap:anywhere;
+}
+
+.phone-list {
+  display:grid;
+  gap:8px;
+  font-size:19px;
+  font-weight:bold;
+}
+
+.phone-list a:hover { color:#ff9a52; }
+
+.contact-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+/* FOOTER */
+
+footer {
+  background:#0a1420;
+  color:#aeb9c5;
+  padding:23px 0;
+  font-size:12px;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .hero-inner {
+    grid-template-columns:1fr;
+    min-height:auto;
+  }
+
+  .hero-art { min-height:250px; }
+
+  .about-grid {
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .contact-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  nav { gap:15px; }
+}
+
+@media(max-width:600px) {
+  .nav { min-height:70px; }
+
+  nav { display:none; }
+
+  .brand-logo {
+    width:185px;
+    max-height:52px;
+  }
+
+  .nav-cta {
+    padding:10px 13px;
+    font-size:12px;
+  }
+
+  .hero-inner { padding:65px 0 55px; }
+
+  h1 { letter-spacing:-1.5px; }
+
+  .hero p { font-size:15px; }
+
+  .stats-grid { grid-template-columns:1fr; }
+
+  .stat {
+    border-right:0;
+    border-bottom:1px solid #ffffff45;
+    padding:15px;
+  }
+
+  section { padding:65px 0; }
+
+  .cards,.contact-grid { grid-template-columns:1fr; }
+
+  .checks { grid-template-columns:1fr; }
+
+  .about-visual { min-height:280px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a href="#home">
+      <img class="brand-logo"
+      alt="FS² Logistics and Transport"
+      src="data:image/png;base64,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">
+    </a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="nav-cta" href="tel:+919666043050">Call Us</a>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-inner">
+
+    <div>
+      <div class="eyebrow">Moving business forward</div>
+
+      <h1>
+        Logistics that keep your business
+        <span>moving.</span>
+      </h1>
+
+      <p>
+        Welcome to FS² Logistics & Transport.
+        Your Hyderabad-based point of contact for dependable
+        road transport and logistics support.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn" href="#contact">Get in touch</a>
+
+        <a class="btn-outline"
+        href="https://wa.me/919666043050"
+        target="_blank" rel="noopener">
+          WhatsApp us
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="truck-card">
+        <div class="big">🚛</div>
+        <strong>FS² Logistics</strong>
+        <p>Reliable connections. Every journey.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container stats-grid">
+
+    <div class="stat">
+      <strong>Road Transport</strong>
+      <span>Logistics support for your cargo</span>
+    </div>
+
+    <div class="stat">
+      <strong>Hyderabad, Telangana</strong>
+      <span>Based in Auto Nagar</span>
+    </div>
+
+    <div class="stat">
+      <strong>Talk to Our Team</strong>
+      <span>Call or WhatsApp today</span>
+    </div>
+
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="eyebrow">What we do</div>
+      <h2>Transport solutions for your business</h2>
+
+      <p>
+        We provide Full Truck Load (FTL), Part Truck Load (PTL),
+        domestic transportation and container transportation.
+        Contact our team to discuss your cargo and route requirements.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <article class="service-card">
+        <div class="service-icon">🚛</div>
+        <h3>Full Truck Load (FTL)</h3>
+        <p>
+          Dedicated truck transportation for large shipments
+          that need the full vehicle capacity.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>Part Truck Load (PTL)</h3>
+        <p>
+          Practical shared-transport options for smaller
+          consignments that do not require a full truck.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🇮🇳</div>
+        <h3>Domestic Transportation</h3>
+        <p>
+          Road transportation support for moving goods
+          between destinations across India.
+        </p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🚢</div>
+        <h3>Container Transportation</h3>
+        <p>
+          Transport coordination for containerized cargo
+          and container movement by road.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+
+    <div class="about-visual">
+      <div class="monogram">FS<span>²</span></div>
+      <p>
+        LOGISTICS & TRANSPORT<br>
+        HYDERABAD · TELANGANA
+      </p>
+    </div>
+
+    <div class="about-copy">
+
+      <div class="eyebrow">About FS²</div>
+
+      <h2>Committed to keeping cargo on the move.</h2>
+
+      <p>
+        FS² Logistics & Transport is based in Auto Nagar,
+        Hyderabad. We aim to make arranging road transport
+        straightforward, with a direct point of contact
+        for your enquiries.
+      </p>
+
+      <div class="checks">
+        <span>Direct communication</span>
+        <span>Transport-focused support</span>
+        <span>Hyderabad-based</span>
+        <span>Enquiry by call or WhatsApp</span>
+      </div>
+
+      <a class="btn" href="#contact">Contact FS²</a>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="eyebrow">Contact us</div>
+
+      <h2>Let's move your business forward.</h2>
+
+      <p>
+        Call or message FS² Logistics & Transport
+        to discuss your requirements.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <h3>CALL OUR TEAM</h3>
+
+        <div class="phone-list">
+          <a href="tel:+919666043050">+91 96660 43050</a>
+          <a href="tel:+917981430891">+91 79814 30891</a>
+        </div>
+
+        <div class="contact-actions">
+          <a class="btn" href="tel:+919666043050">Call now</a>
+
+          <a class="btn-outline"
+          href="https://wa.me/919666043050"
+          target="_blank" rel="noopener">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <h3>OUR LOCATION</h3>
+
+        <p>
+          Auto Nagar Double Road,<br>
+          Near ARC Transports,<br>
+          Hyderabad, Telangana, India.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn"
+          href="https://www.google.com/maps/search/?api=1&query=Auto+Nagar+Double+Road+near+ARC+Transports+Hyderabad+Telangana"
+          target="_blank" rel="noopener">
+            Get directions
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <h3>EMAIL US</h3>
+
+        <p>
+          <a href="mailto:fssquareslogisticsandtransport@gmail.com">
+            fssquareslogisticsandtransport@gmail.com
+          </a>
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn"
+          href="mailto:fssquareslogisticsandtransport@gmail.com">
+            Send email
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+
+    <span>
+      © <span id="year"></span>
+      FS² Logistics & Transport. All rights reserved.
+    </span>
+
+    <span>Auto Nagar, Hyderabad, Telangana</span>
+
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
